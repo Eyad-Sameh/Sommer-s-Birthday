@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🎉 عيد ميلاد سومر 🎂</title>
+  <style>
+    :root{
+      --bg1:#1a0033;
+      --bg2:#0a043c;
+      --accent1:#ff6ec7;
+      --accent2:#facc15;
+      --accent3:#38bdf8;
+    }
+
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Tahoma, system-ui, -apple-system, 'Noto Naskh Arabic', 'Arial';
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color:#f8fafc;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    .card{
+      width:95%;
+      max-width:900px;
+      border-radius:22px;
+      padding:32px;
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      position:relative;
+      backdrop-filter: blur(8px);
+      text-align:center;
+      overflow:hidden;
+    }
+
+    h1{
+      margin:0 0 12px 0;
+      font-size: clamp(22px, 5vw, 38px);
+      font-weight:800;
+      color:#FFD700;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+      animation: shimmer 3s infinite linear;
+    }
+    @keyframes shimmer {
+      0% { text-shadow: 0 0 5px #fff, 0 0 10px #FFD700; }
+      50% { text-shadow: 0 0 15px #fff, 0 0 25px #FFD700; }
+      100% { text-shadow: 0 0 5px #fff, 0 0 10px #FFD700; }
+    }
+
+    p.lead{
+      margin:0 0 22px 0;
+      opacity:0.9;
+      font-size: clamp(14px, 3vw, 20px);
+    }
+
+    .gift-btn{
+      cursor:pointer;
+      padding: clamp(12px, 3vw, 20px) clamp(20px, 5vw, 40px);
+      border-radius:14px;
+      font-size: clamp(18px, 4vw, 24px);
+      font-weight:700;
+      background: linear-gradient(90deg,#f472b6,#facc15,#38bdf8);
+      color:#111827;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      transition: transform .15s ease;
+      position: relative;
+      z-index: 2;
+      animation: bounce 2s infinite;
+    }
+    .gift-btn:hover{transform: scale(1.05);}
+    .gift-btn:active{transform: scale(0.97);}
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Overlay */
+    .overlay{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,0.55);
+      z-index: 99;
+      visibility:hidden;
+      opacity:0;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    .overlay.show{visibility:visible; opacity:1;}
+
+    .message{
+      background: rgba(255,255,255,0.08);
+      border-radius:16px;
+      padding:clamp(16px, 5vw, 28px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      transform: scale(0.95);
+      opacity:0;
+      transition: all 500ms cubic-bezier(.2,.9,.3,1);
+      max-width:90%;
+      text-align:center;
+    }
+    .message.show{opacity:1; transform: scale(1);} 
+
+    .big-title{
+      font-size: clamp(20px, 5vw, 34px);
+      font-weight:800;
+      color:#ff6ec7;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+      animation: glow 2s infinite;
+    }
+    @keyframes glow {
+      0% { text-shadow: 0 0 5px #ff6ec7, 0 0 10px #fff; }
+      50% { text-shadow: 0 0 20px #ff6ec7, 0 0 30px #fff; }
+      100% { text-shadow: 0 0 5px #ff6ec7, 0 0 10px #fff; }
+    }
+
+    .sub{
+      font-size: clamp(14px, 3vw, 20px);
+      margin-top:10px;
+      opacity:0.9;
+    }
+
+    /* بالونات */
+    .balloon-container{position:fixed; inset:0; pointer-events:none; z-index:5;}
+    .balloon{position:absolute; bottom:-220px; width:70px; height:100px; border-radius:50%; animation: sway 3s infinite ease-in-out;}
+    @keyframes sway {
+      0%,100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    .cake{
+      margin-top:14px;
+      font-size: clamp(36px, 8vw, 50px);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .credits{position:absolute; left:18px; bottom:18px; font-size:12px; opacity:0.7}
+
+    /* زر الديسكورد */
+    .discord-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin-top:20px;
+      padding:12px 24px;
+      font-size: clamp(16px, 4vw, 20px);
+      font-weight:600;
+      color:#fff;
+      background: linear-gradient(90deg,#5865F2,#7289da);
+      border-radius:12px;
+      text-decoration:none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .discord-btn:hover{
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(88,101,242,0.5);
+    }
+    .discord-icon{
+      width:24px;
+      height:24px;
+      flex-shrink:0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <h1>هدية من إياد و فيجر</h1>
+    <p class="lead">اضغط على الهدية وشوف مفاجأة عيد الميلاد ✨</p>
+
+    <button id="giftBtn" class="gift-btn" aria-pressed="false">🎁 هديــة</button>
+
+    <div class="cake" aria-hidden="true">🎂</div>
+
+    <div class="overlay" id="overlay" aria-hidden="true">
+      <div id="message" class="message" role="status" aria-live="polite">
+        <div class="big-title">كل سنة و إنت طيب يا أحسن سومر في الدنيا كلها</div>
+        <div class="sub">من إياد و فيجر — مع احتفالات وألوان مبهجة 🎇</div>
+        <a href="https://discord.gg/QEhaHnEtJa" target="_blank" class="discord-btn">
+          <img src="https://cdn.worldvectorlogo.com/logos/discord-6.svg" alt="Discord" class="discord-icon" />
+          <span>اضغط هنا لدخول سيرفر الديسكورد</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="balloon-container" id="balloons" aria-hidden="true"></div>
+    <div class="credits">صنع بمحبة ♥</div>
+  </div>
+
+  <script>
+    const giftBtn = document.getElementById("giftBtn");
+    const overlay = document.getElementById("overlay");
+    const message = document.getElementById("message");
+    const balloonsContainer = document.getElementById("balloons");
+
+    giftBtn.addEventListener("click", () => {
+      overlay.classList.add("show");
+      message.classList.add("show");
+      balloonsContainer.setAttribute("aria-hidden", "false");
+      launchBalloons();
+      launchConfetti();
+    });
+
+    function launchBalloons() {
+      for (let i = 0; i < 15; i++) {
+        const balloon = document.createElement("div");
+        balloon.classList.add("balloon");
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.background = randomColor();
+        balloonsContainer.appendChild(balloon);
+
+        const anim = balloon.animate(
+          [{ transform: "translateY(0)" }, { transform: "translateY(-120vh)" }],
+          { duration: 5000 + Math.random() * 3000, iterations: 1, easing: "ease-out" }
+        );
+
+        anim.onfinish = () => balloon.remove();
+      }
+    }
+
+    function randomColor() {
+      const colors = ["#f472b6", "#facc15", "#38bdf8", "#a78bfa", "#fb923c"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function launchConfetti() {
+      const canvas = document.createElement("canvas");
+      canvas.style.position = "fixed";
+      canvas.style.inset = "0";
+      canvas.style.pointerEvents = "none";
+      canvas.style.zIndex = "100";
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext("2d");
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      const confetti = [];
+      for (let i = 0; i < 150; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          r: Math.random() * 6 + 4,
+          d: Math.random() * 0.5 + 0.5,
+          color: randomColor(),
+          tilt: Math.random() * 10 - 10
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confetti.forEach(p => {
+          ctx.beginPath();
+          ctx.fillStyle = p.color;
+          ctx.ellipse(p.x, p.y, p.r, p.r / 2, p.tilt, 0, 2 * Math.PI);
+          ctx.fill();
+        });
+        update();
+        requestAnimationFrame(draw);
+      }
+
+      function update() {
+        confetti.forEach(p => {
+          p.y += p.d * 5;
+          if (p.y > canvas.height) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+          }
+        });
+      }
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      draw();
+    }
+  </script>
+</body>
+</html>
